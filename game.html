@@ -49,7 +49,6 @@
         /* Three matching controls form a clean corner cluster. */
         #btn-action { bottom:34px; right:110px; width:68px; height:68px; font-size:0.72rem; }
         #btn-menu   { top:24px; right:24px; }
-        #btnFull    { top:24px; right:94px; font-size:1.5rem; }
         /* MENU is repositioned by layoutHUD() when the available screen space changes. */
 
         /* CORRER is on the outside/bottom-right, close to the corner. */
@@ -441,7 +440,6 @@
     </button>
 
     <!-- Full screen button (top-right, next to menu) -->
-    <button class="hud-btn" id="btnFull" title="Full screen">&#x26F6;</button>
 </div>
 
 <!-- ── OVERLAY PANELS ─────────────────────────────────── -->
@@ -3716,7 +3714,6 @@ function toggleFull(){
     }
   }catch(e){}
 }
-document.getElementById("btnFull").addEventListener("click",function(){ toggleFull(); });
 wireBtn('menu-fullscreen', toggleFull);
 wireBtn('close-menu', closeMenu);
 // Settings button on the start screen: show the menu's settings panel above the start screen
