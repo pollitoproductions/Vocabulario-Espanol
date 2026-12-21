@@ -351,6 +351,7 @@ var ws=pollitoReadSave()||[],ks={
   html.pollito-footer-on #root > div {
     height: calc(100dvh - 50px - env(safe-area-inset-bottom)) !important;
   }
+  @media (max-width: 620px) { #pollitoCopyright { display: none; } #pollitoSiteFooter { gap: 8px !important; font-size: .76rem !important; } }
 
   /* Short landscape (phone sideways): the map was a thin strip because
      header + world pills + level footer + site footer ate the height.
@@ -409,13 +410,49 @@ var ws=pollitoReadSave()||[],ks={
   }
 </style>
 <div id="pollitoSiteFooter" style="position:fixed;left:50%;transform:translateX(-50%);bottom:calc(6px + env(safe-area-inset-bottom));z-index:60;display:none;align-items:center;gap:10px;padding:4px 10px;border-radius:999px;background:rgba(20,11,32,.55);color:#fff;font:600 .8rem 'Segoe UI',system-ui,sans-serif;white-space:nowrap">
-<a href="index.html" style="color:#fff;text-decoration:none;font-weight:800">⌂ Home · Inicio</a><span>© 2026 Brant Fuller</span>
+<a href="index.html" style="color:#fff;text-decoration:none;font-weight:800">⌂ Home · Inicio</a><a href="index.html#games" style="color:#fff;text-decoration:none;font-weight:800">🎮 Games · Juegos</a><span id="pollitoCopyright">© 2026 Brant Fuller</span>
 </div>
 <script>
 (function(){
   var f=document.getElementById('pollitoSiteFooter');
   function place(){ var on=!!document.querySelector('button[aria-label="Settings and how to play"]'); f.style.display=on?'flex':'none'; document.documentElement.classList.toggle('pollito-footer-on',on); }
   new MutationObserver(place).observe(document.getElementById('root'),{childList:true,subtree:true}); place();
+})();
+</script>
+
+<script>
+/* Site navigation: clear Home/Games exits in the pause menu
+   (the map screen has them in the site footer pill below). */
+(function(){
+  function makeLink(href,label){
+    var a=document.createElement('a');
+    a.href=href; a.textContent=label; a.className='btn-cream';
+    a.style.cssText='display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;flex:1 1 0;min-width:0';
+    return a;
+  }
+  function place(){
+    var headings=document.querySelectorAll('h2'),panel=null;
+    for(var i=0;i<headings.length;i++){
+      if(headings[i].textContent.trim()==='Pausa'){
+        panel=headings[i].closest('.panel-wood')||headings[i].parentNode; break;
+      }
+    }
+    if(!panel)return;
+    if(panel.querySelector('#pollitoPauseNav'))return;
+    var stack=null,buttons=panel.querySelectorAll('button');
+    for(var j=0;j<buttons.length;j++){
+      if(buttons[j].textContent.indexOf('Sigue')!==-1){stack=buttons[j].parentNode;break;}
+    }
+    if(!stack)return;
+    var row=document.createElement('div');
+    row.id='pollitoPauseNav';
+    row.style.cssText='display:flex;gap:10px;width:100%';
+    row.appendChild(makeLink('index.html','⌂ Home · Inicio'));
+    row.appendChild(makeLink('index.html#games','🎮 Games · Juegos'));
+    stack.appendChild(row);
+  }
+  new MutationObserver(place).observe(document.getElementById('root'),{childList:true,subtree:true});
+  place();
 })();
 </script>
 </body>
